@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bolão Tidimar · Copa 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --az:#1a5fa8;--az2:#e8f1fb;--az3:#0f3d6e;
+  --vd:#1e7c45;--vd2:#e6f4ec;
+  --am:#c87c00;--am2:#fff4dc;
+  --vm:#b53030;--vm2:#fceaea;
+  --bg:#f0f2f6;--sur:#fff;--bor:#e0e0e0;
+  --t1:#111;--t2:#555;--t3:#999;
+  --r:10px;--r2:6px;--sh:0 2px 10px rgba(0,0,0,.07)
+}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--t1);min-height:100vh}
+a{color:var(--az)}
+/* LAYOUT */
+#app{max-width:860px;margin:0 auto;padding:14px}
+.topbar{background:var(--az3);color:#fff;border-radius:var(--r);padding:18px 22px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.topbar h1{font-size:21px;font-weight:700;letter-spacing:-.3px}
+.topbar-sub{font-size:12px;opacity:.75;margin-top:3px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600}
+.chip-vd{background:var(--vd);color:#fff}
+.chip-am{background:var(--am);color:#fff}
+/* TABS */
+.tabs{display:flex;gap:4px;background:var(--sur);border-radius:var(--r);padding:5px;margin-bottom:14px;box-shadow:var(--sh);overflow-x:auto}
+.tab{flex:1;min-width:70px;padding:9px 8px;border:none;border-radius:var(--r2);background:0;color:var(--t2);font-size:13px;font-weight:500;cursor:pointer;transition:.13s;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:5px}
+.tab:hover{background:var(--bg)}
+.tab.on{background:var(--az);color:#fff}
+.sec{display:none}.sec.on{display:block}
+/* CARD */
+.card{background:var(--sur);border-radius:var(--r);padding:20px;margin-bottom:12px;box-shadow:var(--sh)}
+.card-title{font-size:15px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+/* FORM */
+.row{margin-bottom:13px}
+label{display:block;font-size:12px;font-weight:600;color:var(--t2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
+input,select,textarea{width:100%;padding:9px 11px;border:1.5px solid var(--bor);border-radius:var(--r2);font-size:14px;background:var(--sur);color:var(--t1);font-family:inherit;transition:.13s}
+input:focus,select:focus{outline:0;border-color:var(--az);box-shadow:0 0 0 3px rgba(26,95,168,.12)}
+input[readonly]{background:var(--bg);color:var(--t2)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border:none;border-radius:var(--r2);font-size:14px;font-weight:600;cursor:pointer;transition:.13s}
+.btn-az{background:var(--az);color:#fff}.btn-az:hover{background:#154d8a}
+.btn-vd{background:var(--vd);color:#fff}.btn-vd:hover{background:#155c34}
+.btn-vm{background:var(--vm);color:#fff}.btn-vm:hover{background:#8c2424}
+.btn-gh{background:var(--bg);color:var(--t2);border:1.5px solid var(--bor)}.btn-gh:hover{background:#e8e8e4}
+.btn-full{width:100%;justify-content:center;padding:12px}
+.btn-sm{padding:6px 12px;font-size:12px}
+/* MSG */
+.msg{padding:10px 13px;border-radius:var(--r2);font-size:13px;font-weight:500;margin-top:10px;display:none}
+.msg.ok{background:var(--vd2);color:var(--vd);display:block}
+.msg.er{background:var(--vm2);color:var(--vm);display:block}
+/* RANKING */
+.rtable{width:100%;border-collapse:collapse}
+.rtable th{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--t3);padding:6px 10px;border-bottom:2px solid var(--bor);text-align:left}
+.rtable td{padding:10px;border-bottom:1px solid #f2f2f2;font-size:14px;vertical-align:middle}
+.rtable tr:last-child td{border:0}
+.rtable tr:hover td{background:#fafafa}
+.av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.ncell{display:flex;align-items:center;gap:9px}
+.ptsb{font-size:19px;font-weight:700;color:var(--az)}
+.bpill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.bp-vd{background:var(--vd2);color:var(--vd)}
+.bp-az{background:var(--az2);color:var(--az)}
+.bp-vm{background:var(--vm2);color:var(--vm)}
+.bp-ci{background:var(--bg);color:var(--t3)}
+/* STATS GRID */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:14px}
+.scard{background:var(--sur);border-radius:var(--r2);padding:14px;text-align:center;box-shadow:var(--sh)}
+.snum{font-size:24px;font-weight:700;color:var(--az)}
+.slbl{font-size:11px;color:var(--t2);margin-top:2px}
+/* JOGOS */
+.jcard{background:var(--sur);border-radius:var(--r);margin-bottom:10px;box-shadow:var(--sh);overflow:hidden}
+.jhead{padding:9px 15px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--t2);border-bottom:1px solid var(--bor)}
+.jbody{padding:14px 15px}
+.trow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-bottom:10px}
+.tinfo{display:flex;flex-direction:column;align-items:center;gap:3px}
+.tflag{font-size:26px}
+.tnome{font-size:13px;font-weight:600;text-align:center}
+.pbox{display:flex;flex-direction:column;align-items:center}
+.pnum{font-size:26px;font-weight:700}
+.plbl{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--t3)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;padding-top:10px;border-top:1px solid #f0f0f0}
+.chip2{display:flex;flex-direction:column;align-items:center;padding:5px 9px;border-radius:var(--r2);border:1px solid var(--bor);min-width:65px;text-align:center}
+.chip2.ex{background:var(--vd2);border-color:#8dd0a8}
+.chip2.re{background:var(--az2);border-color:#90b8e8}
+.chip2.er{background:var(--vm2);border-color:#e8a0a0}
+.chip2.pe{background:var(--bg)}
+.cn{font-size:10px;color:var(--t3);margin-bottom:1px}
+.cp{font-size:13px;font-weight:700}
+.cpts{font-size:10px;font-weight:600;margin-top:1px}
+.cpts.ex{color:var(--vd)}.cpts.re{color:var(--az)}.cpts.er{color:var(--vm)}
+/* PALPITAR FORM */
+.pjrow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f2f2f2}
+.pjrow:last-child{border:0}
+.pjtimes{flex:1;font-size:13px;font-weight:600}
+.pjtimes small{display:block;font-size:11px;color:var(--t3);font-weight:400;margin-top:1px}
+.plinp{display:flex;align-items:center;gap:5px}
+.plinp input{width:48px;height:42px;text-align:center;font-size:19px;font-weight:700;padding:4px}
+.plsep{font-size:18px;color:var(--t3);font-weight:300}
+/* PREMIAÇÃO */
+.premio-hero{background:linear-gradient(135deg,var(--az3),var(--az));color:#fff;border-radius:var(--r);padding:24px;text-align:center;margin-bottom:14px}
+.premio-val{font-size:48px;font-weight:700;margin:8px 0}
+.podio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.podio-item{background:var(--sur);border-radius:var(--r);padding:16px 8px;text-align:center;box-shadow:var(--sh)}
+.podio-item.p1{border-top:3px solid #f0b400}
+.podio-item.p2{border-top:3px solid #9ca3af}
+.podio-item.p3{border-top:3px solid #c87c00}
+.po-em{font-size:28px;margin-bottom:5px}
+.po-nm{font-size:14px;font-weight:700}
+.po-pt{font-size:12px;color:var(--t3);margin-top:2px}
+.po-vl{font-size:17px;font-weight:700;color:var(--vd);margin-top:6px}
+/* PROV */
+.prcard{background:var(--sur);border-left:4px solid var(--am);border-radius:var(--r2);padding:13px 15px;margin-bottom:10px;box-shadow:var(--sh)}
+.prtxt{font-size:14px;line-height:1.6}
+.praut{font-size:11px;color:var(--t3);margin-top:5px}
+/* ADMIN */
+.asec{border:1.5px solid var(--bor);border-radius:var(--r2);padding:15px;margin-bottom:13px}
+.asec-t{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--t3);margin-bottom:11px}
+.resrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f5f5f5;flex-wrap:wrap}
+.resrow:last-child{border:0}
+.resnomes{flex:1;font-size:13px;min-width:140px}
+.resinp{display:flex;align-items:center;gap:5px}
+.resinp input{width:48px;height:34px;text-align:center;font-size:15px;font-weight:700;padding:3px}
+/* MODAL */
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;align-items:center;justify-content:center;padding:16px}
+.ov.open{display:flex}
+.modal{background:var(--sur);border-radius:var(--r);padding:24px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto;box-shadow:0 8px 40px rgba(0,0,0,.2)}
+.modal h2{font-size:18px;font-weight:700;margin-bottom:14px}
+.mclose{float:right;background:0;border:0;font-size:22px;cursor:pointer;color:var(--t3);margin:-2px 0 0}
+.stag{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.stag-enc{background:var(--vd2);color:var(--vd)}
+.stag-ab{background:var(--az2);color:var(--az)}
+.empty{text-align:center;padding:28px 16px;color:var(--t3);font-size:14px}
+.eic{font-size:34px;margin-bottom:7px}
+.sep{height:1px;background:var(--bor);margin:14px 0}
+.sinp{display:flex;gap:8px}
+.sinp input{flex:1}
+@media(max-width:580px){
+  .g2,.g3,.podio{grid-template-columns:1fr}
+  .tab span.tl{display:none}
+  .trow{gap:4px}.tflag{font-size:20px}.pnum{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div class="topbar">
+    <div>
+      <h1>⚽ Bolão Tidimar · Copa 2026</h1>
+      <div class="topbar-sub">EUA · México · Canadá &nbsp;|&nbsp; 11 jun – 19 jul 2026</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+      <span class="chip chip-vd" id="badge-st">🟢 Aberto para palpites</span>
+      <span style="font-size:12px;opacity:.7" id="badge-info">—</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on"  onclick="go('ranking',this)">🏆 <span class="tl">Ranking</span></button>
+    <button class="tab"     onclick="go('palpitar',this)">✏️ <span class="tl">Palpitar</span></button>
+    <button class="tab"     onclick="go('jogos',this)">📅 <span class="tl">Jogos</span></button>
+    <button class="tab"     onclick="go('premiacao',this)">💰 <span class="tl">Premiação</span></button>
+    <button class="tab"     onclick="go('provocacoes',this)">🔥 <span class="tl">Provocações</span></button>
+    <button class="tab"     onclick="go('admin',this)">⚙️ <span class="tl">Admin</span></button>
+  </div>
+
+  <!-- ===== RANKING ===== -->
+  <div id="sec-ranking" class="sec on">
+    <div id="sgs" class="sgrid"></div>
+    <div class="card">
+      <div class="card-title">🏆 Classificação ao vivo</div>
+      <div id="rank-body"></div>
+    </div>
+  </div>
+
+  <!-- ===== PALPITAR ===== -->
+  <div id="sec-palpitar" class="sec">
+    <div class="card">
+      <div class="card-title">✏️ Meus palpites</div>
+
+      <!-- SELEÇÃO / ENTRADA -->
+      <div id="pal-sel">
+        <div class="row">
+          <label>Selecione seu nome</label>
+          <select id="sel-p" onchange="onSelP()">
+            <option value="">Selecione...</option>
+          </select>
+        </div>
+        <div style="text-align:center;margin:6px 0 10px;color:var(--t3);font-size:13px">— ou —</div>
+        <button class="btn btn-vd btn-full" onclick="abrirEntrada()">➕ Entrar no bolão como novo participante</button>
+      </div>
+
+      <!-- FORM DE PALPITE -->
+      <div id="pal-form" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <div>
+            <div id="pf-nome" style="font-size:16px;font-weight:700"></div>
+            <div id="pf-pts"  style="font-size:12px;color:var(--t2)"></div>
+          </div>
+          <button class="btn btn-gh btn-sm" onclick="sairPal()">↩ Trocar</button>
+        </div>
+
+        <div class="asec">
+          <div class="asec-t">🏆 Palpite especial — vale bônus no final</div>
+          <div class="g2">
+            <div class="row" style="margin:0">
+              <label>Campeão da Copa (+5 pts)</label>
+              <select id="ps-camp"><option value="">Escolha uma seleção...</option></select>
+            </div>
+            <div class="row" style="margin:0">
+              <label>Artilheiro da Copa (+3 pts)</label>
+              <input type="text" id="ps-art" placeholder="Ex: Vinicius Jr">
+            </div>
+          </div>
+        </div>
+
+        <div class="asec">
+          <div class="asec-t">⚽ Placares — jogos em aberto</div>
+          <div id="pf-jogos"></div>
+        </div>
+
+        <button class="btn btn-az btn-full" onclick="salvarPal()" style="margin-top:4px">💾 Salvar meus palpites</button>
+        <div id="msg-pal" class="msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== JOGOS ===== -->
+  <div id="sec-jogos" class="sec">
+    <div id="jogos-body"></div>
+  </div>
+
+  <!-- ===== PREMIAÇÃO ===== -->
+  <div id="sec-premiacao" class="sec">
+    <div id="prem-body"></div>
+  </div>
+
+  <!-- ===== PROVOCAÇÕES ===== -->
+  <div id="sec-provocacoes" class="sec">
+    <div class="card">
+      <div class="card-title">🔥 Provocações para o grupo</div>
+      <p style="font-size:13px;color:var(--t2);margin-bottom:13px">Mensagens prontas para copiar e jogar no WhatsApp da equipe 📲</p>
+      <div id="prov-body"></div>
+      <button class="btn btn-gh btn-full" onclick="renderProv()" style="margin-top:6px">🔄 Gerar novas provocações</button>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN ===== -->
+  <div id="sec-admin" class="sec">
+    <div class="card">
+      <div class="card-title">⚙️ Painel Administrativo</div>
+
+      <div id="adm-login">
+        <p style="font-size:13px;color:var(--t2);margin-bottom:12px">Acesso restrito. Insira a senha do administrador.</p>
+        <div class="row">
+          <label>Senha do administrador</label>
+          <div class="sinp">
+            <input type="password" id="adm-inp" placeholder="Senha admin" onkeydown="if(event.key==='Enter')loginAdm()">
+            <button class="btn btn-gh btn-sm" onclick="olho('adm-inp')">👁</button>
+          </div>
+        </div>
+        <button class="btn btn-az" onclick="loginAdm()">🔓 Entrar</button>
+        <div id="msg-adm-login" class="msg"></div>
+        <p style="font-size:11px;color:var(--t3);margin-top:10px">Senha padrão: <b>tidimar2026</b></p>
+      </div>
+
+      <div id="adm-painel" style="display:none">
+
+        <div class="asec">
+          <div class="asec-t">⚙️ Configurações gerais</div>
+          <div class="g2">
+            <div class="row" style="margin:0">
+              <label>Nome do bolão</label>
+              <input type="text" id="cfg-nome" placeholder="Bolão Tidimar Copa 2026">
+            </div>
+            <div class="row" style="margin:0">
+              <label>Valor de entrada (R$)</label>
+              <input type="number" id="cfg-val" min="0" step="5" placeholder="50">
+            </div>
+          </div>
+          <div class="g2" style="margin-top:10px">
+            <div class="row" style="margin:0">
+              <label>Distribuição do prêmio</label>
+              <select id="cfg-dist">
+                <option value="100-0-0">100% — tudo para o 1º</option>
+                <option value="70-20-10" selected>70% · 20% · 10%</option>
+                <option value="60-30-10">60% · 30% · 10%</option>
+                <option value="50-30-20">50% · 30% · 20%</option>
+              </select>
+            </div>
+            <div class="row" style="margin:0">
+              <label>Nova senha do admin</label>
+              <input type="password" id="cfg-senha" placeholder="Deixe em branco p/ manter">
+            </div>
+          </div>
+          <button class="btn btn-az btn-sm" style="margin-top:12px" onclick="salvarCfg()">💾 Salvar configurações</button>
+          <div id="msg-cfg" class="msg"></div>
+        </div>
+
+        <div class="asec">
+          <div class="asec-t">✅ Inserir resultados dos jogos</div>
+          <p style="font-size:12px;color:var(--t3);margin-bottom:10px">Após o apito final insira o placar e marque como encerrado. A pontuação recalcula automaticamente.</p>
+          <div id="adm-res"></div>
+          <button class="btn btn-vd btn-sm btn-full" onclick="salvarRes()" style="margin-top:10px">✅ Salvar resultados</button>
+          <div id="msg-res" class="msg"></div>
+        </div>
+
+        <div class="asec">
+          <div class="asec-t">➕ Adicionar jogo</div>
+          <div class="g2">
+            <div class="row" style="margin-bottom:9px"><label>Time da casa</label><input type="text" id="nj-casa" placeholder="Brasil 🇧🇷"></div>
+            <div class="row" style="margin-bottom:9px"><label>Time visitante</label><input type="text" id="nj-fora" placeholder="Marrocos 🇲🇦"></div>
+          </div>
+          <div class="g2">
+            <div class="row" style="margin-bottom:9px"><label>Grupo / Fase</label><input type="text" id="nj-grupo" placeholder="Grupo C"></div>
+            <div class="row" style="margin-bottom:9px"><label>Data e hora</label><input type="text" id="nj-data" placeholder="13/06 · 19h"></div>
+          </div>
+          <button class="btn btn-az btn-sm" onclick="addJogo()">➕ Adicionar</button>
+          <div id="msg-nj" class="msg"></div>
+        </div>
+
+        <div class="asec">
+          <div class="asec-t">👥 Participantes</div>
+          <div id="adm-parts"></div>
+        </div>
+
+        <div class="asec" style="border-color:#f5c0c0">
+          <div class="asec-t" style="color:var(--vm)">⚠️ Zona de perigo</div>
+          <p style="font-size:12px;color:var(--t2);margin-bottom:10px">Remove todos os dados. Ação irreversível.</p>
+          <button class="btn btn-vm btn-sm" onclick="resetAll()">🗑 Resetar tudo</button>
+        </div>
+
+        <button class="btn btn-gh btn-sm" onclick="sairAdm()" style="margin-top:4px">🔒 Sair do admin</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ENTRADA NO BOLÃO -->
+<div class="ov" id="modal-entrada">
+  <div class="modal">
+    <h2>🎉 Entrar no bolão <button class="mclose" onclick="fModal('modal-entrada')">✕</button></h2>
+    <div class="row">
+      <label>Seu nome completo</label>
+      <input type="text" id="ent-nome" placeholder="Como você quer aparecer no ranking">
+    </div>
+    <div class="row">
+      <label>Crie uma senha (para editar seus palpites depois)</label>
+      <div class="sinp">
+        <input type="password" id="ent-senha" placeholder="Mínimo 4 caracteres">
+        <button class="btn btn-gh btn-sm" onclick="olho('ent-senha')">👁</button>
+      </div>
+    </div>
+    <div class="row" style="background:var(--am2);border-radius:var(--r2);padding:12px">
+      <label>Valor de entrada</label>
+      <div style="font-size:22px;font-weight:700;color:var(--am)" id="ent-valor-txt">R$ 50,00</div>
+      <div style="font-size:12px;color:var(--t2);margin-top:3px">Este valor será somado ao prêmio total do bolão</div>
+    </div>
+    <div class="row">
+      <label>Confirme que pagou o valor de entrada</label>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:14px;font-weight:400;color:var(--t1)">
+        <input type="checkbox" id="ent-conf" style="width:auto;margin:0"> Confirmo que paguei R$ <span id="ent-vspan">50</span> ao organizador do bolão
+      </label>
+    </div>
+    <button class="btn btn-vd btn-full" onclick="cadastrar()">✅ Entrar no bolão</button>
+    <div id="msg-entrada" class="msg"></div>
+  </div>
+</div>
+
+<!-- MODAL SENHA PARTICIPANTE -->
+<div class="ov" id="modal-senha">
+  <div class="modal">
+    <h2>🔐 Confirmar identidade <button class="mclose" onclick="fModal('modal-senha')">✕</button></h2>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:14px">Insira sua senha para acessar seus palpites.</p>
+    <div class="row">
+      <label>Senha</label>
+      <div class="sinp">
+        <input type="password" id="ms-inp" placeholder="Sua senha" onkeydown="if(event.key==='Enter')confSenha()">
+        <button class="btn btn-gh btn-sm" onclick="olho('ms-inp')">👁</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:4px">
+      <button class="btn btn-az" onclick="confSenha()">Confirmar</button>
+      <button class="btn btn-gh" onclick="fModal('modal-senha')">Cancelar</button>
+    </div>
+    <div id="msg-ms" class="msg"></div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+// STORAGE
+// ─────────────────────────────────────────────
+const KEY = 'bolao_tidimar_2026_v2';
+
+function load(){
+  try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }
+  catch(e){ return {}; }
+}
+function save(d){ localStorage.setItem(KEY, JSON.stringify(d)); }
+
+const CFG0 = { nome:'Bolão Tidimar Copa 2026', valor:50, dist:'70-20-10', senhaAdmin:'tidimar2026', campeaoReal:'', artilheiroReal:'' };
+
+const JOGOS0 = [
+  {id:1, grupo:'Grupo A', data:'11/06 · 16h', casa:'México 🇲🇽',       fora:'África do Sul 🇿🇦', enc:false, pc:null, pf:null},
+  {id:2, grupo:'Grupo A', data:'11/06 · 23h', casa:'Coreia do Sul 🇰🇷', fora:'Rep. Tcheca 🇨🇿',   enc:false, pc:null, pf:null},
+  {id:3, grupo:'Grupo C', data:'13/06 · 19h', casa:'Brasil 🇧🇷',        fora:'Marrocos 🇲🇦',       enc:false, pc:null, pf:null},
+  {id:4, grupo:'Grupo C', data:'17/06 · 13h', casa:'Escócia 🏴󠁧󠁢󠁳󠁣󠁴󠁿',      fora:'Haiti 🇭🇹',          enc:false, pc:null, pf:null},
+  {id:5, grupo:'Grupo C', data:'21/06 · 13h', casa:'Brasil 🇧🇷',        fora:'Escócia 🏴󠁧󠁢󠁳󠁣󠁴󠁿',      enc:false, pc:null, pf:null},
+  {id:6, grupo:'Grupo C', data:'21/06 · 13h', casa:'Marrocos 🇲🇦',      fora:'Haiti 🇭🇹',          enc:false, pc:null, pf:null},
+  {id:7, grupo:'Grupo C', data:'25/06 · 19h', casa:'Brasil 🇧🇷',        fora:'Haiti 🇭🇹',          enc:false, pc:null, pf:null},
+  {id:8, grupo:'Grupo C', data:'25/06 · 19h', casa:'Marrocos 🇲🇦',      fora:'Escócia 🏴󠁧󠁢󠁳󠁣󠁴󠁿',      enc:false, pc:null, pf:null},
+];
+
+const SELECOES = ['Argentina 🇦🇷','Austrália 🇦🇺','Bélgica 🇧🇪','Brasil 🇧🇷','Canadá 🇨🇦','Colômbia 🇨🇴','Croácia 🇭🇷','EUA 🇺🇸','Equador 🇪🇨','Escócia 🏴󠁧󠁢󠁳󠁣󠁴󠁿','Espanha 🇪🇸','França 🇫🇷','Alemanha 🇩🇪','Holanda 🇳🇱','Inglaterra 🏴󠁧󠁢󠁥󠁮󠁧󠁿','Itália 🇮🇹','Japão 🇯🇵','Marrocos 🇲🇦','México 🇲🇽','Portugal 🇵🇹','Senegal 🇸🇳','Suíça 🇨🇭','Turquia 🇹🇷','Uruguai 🇺🇾'];
+
+const CORES = ['#1a5fa8','#1e7c45','#b53030','#7c3aed','#c87c00','#0891b2','#be185d','#059669','#d97706','#0f766e','#9333ea','#dc2626'];
+
+// ─────────────────────────────────────────────
+// GETTERS
+// ─────────────────────────────────────────────
+function cfg(){ const d=load(); return Object.assign({},CFG0,d.cfg||{}); }
+function jogos(){ const d=load(); return d.jogos || JSON.parse(JSON.stringify(JOGOS0)); }
+function parts(){ const d=load(); return d.parts||[]; }
+function pals(){ const d=load(); return d.pals||{}; }
+
+function saveJogos(j){ const d=load(); d.jogos=j; save(d); }
+function saveParts(p){ const d=load(); d.parts=p; save(d); }
+function savePals(p){ const d=load(); d.pals=p; save(d); }
+function saveCfg(c){ const d=load(); d.cfg=c; save(d); }
+
+// ─────────────────────────────────────────────
+// PONTUAÇÃO
+// ─────────────────────────────────────────────
+function calcPts(palc,palf,rc,rf){
+  if(rc===null||rc===undefined||palf===null||palc===null) return null;
+  const a=+palc,b=+palf,c=+rc,d=+rf;
+  if(a===c&&b===d) return 3;
+  const rp=a>b?1:a<b?-1:0, rr=c>d?1:c<d?-1:0;
+  return rp===rr?1:0;
+}
+
+function scoreOf(nome){
+  let tot=0,ex=0,res=0,err=0;
+  const mp=pals()[nome]||{};
+  jogos().forEach(j=>{
+    if(!j.enc||j.pc===null) return;
+    const p=mp['j'+j.id]; if(!p) return;
+    const v=calcPts(p.c,p.f,j.pc,j.pf);
+    if(v===3){tot+=3;ex++;}
+    else if(v===1){tot+=1;res++;}
+    else if(v===0) err++;
+  });
+  const c=cfg();
+  if(mp.campeao&&c.campeaoReal&&mp.campeao===c.campeaoReal) tot+=5;
+  if(mp.artilheiro&&c.artilheiroReal&&mp.artilheiro.toLowerCase().trim()===c.artilheiroReal.toLowerCase().trim()) tot+=3;
+  return{tot,ex,res,err};
+}
+
+function ranking(){
+  return parts().map(p=>({...p,...scoreOf(p.nome)}))
+    .sort((a,b)=>b.tot-a.tot||b.ex-a.ex||b.res-a.res);
+}
+
+function seq(nome){
+  let s=0;
+  const enc=jogos().filter(j=>j.enc).slice(-5).reverse();
+  const mp=pals()[nome]||{};
+  for(const j of enc){
+    const p=mp['j'+j.id]; if(!p) break;
+    const v=calcPts(p.c,p.f,j.pc,j.pf);
+    if(v>0) s++; else break;
+  }
+  return s;
+}
+
+// ─────────────────────────────────────────────
+// ESTADO UI
+// ─────────────────────────────────────────────
+let palAtivo=null, admOk=false, senhaOkCb=null;
+
+// ─────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────
+function init(){
+  const d=load();
+  if(!d.jogos){ const e=load(); e.jogos=JSON.parse(JSON.stringify(JOGOS0)); save(e); }
+  populaCampSelect();
+  renderRanking();
+  atualizaHeader();
+}
+
+function atualizaHeader(){
+  const ps=parts(), js=jogos();
+  const c=cfg();
+  const enc=js.filter(j=>j.enc).length;
+  const premio=ps.length*c.valor;
+  document.getElementById('badge-info').textContent=
+    `${ps.length} participantes · R$${premio} em jogo · ${enc}/${js.length} jogos`;
+}
+
+// ─────────────────────────────────────────────
+// TABS
+// ─────────────────────────────────────────────
+function go(id, btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('sec-'+id).classList.add('on');
+  btn.classList.add('on');
+  if(id==='ranking')     renderRanking();
+  if(id==='jogos')       renderJogos();
+  if(id==='premiacao')   renderPrem();
+  if(id==='provocacoes') renderProv();
+  if(id==='palpitar')    renderPalSec();
+  if(id==='admin')       renderAdm();
+}
+
+// ─────────────────────────────────────────────
+// RANKING
+// ─────────────────────────────────────────────
+function renderRanking(){
+  const r=ranking();
+  const c=cfg();
+  const enc=jogos().filter(j=>j.enc).length;
+  const premio=r.length*c.valor;
+
+  document.getElementById('sgs').innerHTML=`
+    <div class="scard"><div class="snum">${r.length}</div><div class="slbl">Participantes</div></div>
+    <div class="scard"><div class="snum">R$${premio}</div><div class="slbl">Prêmio total</div></div>
+    <div class="scard"><div class="snum">${enc}</div><div class="slbl">Jogos encerrados</div></div>
+    <div class="scard"><div class="snum">${r[0]?r[0].nome.split(' ')[0]:'—'}</div><div class="slbl">Líder atual</div></div>`;
+
+  const el=document.getElementById('rank-body');
+  if(!r.length){
+    el.innerHTML='<div class="empty"><div class="eic">👥</div>Nenhum participante ainda.<br>Clique em <b>Palpitar</b> para entrar no bolão!</div>';
+    return;
+  }
+  let h=`<table class="rtable"><thead><tr>
+    <th>#</th><th>Participante</th><th>Pts</th><th>Exatos</th><th>Result.</th><th>Sequência</th>
+  </tr></thead><tbody>`;
+  r.forEach((p,i)=>{
+    const pos=i+1;
+    const em=pos===1?'🥇':pos===2?'🥈':pos===3?'🥉':pos;
+    const cor=p.cor||CORES[i%CORES.length];
+    const ini=p.nome.slice(0,2).toUpperCase();
+    const s=seq(p.nome);
+    const sf=s>0?`<span style="color:#e65c00">${s}🔥</span>`:'—';
+    h+=`<tr>
+      <td style="text-align:center;font-size:18px">${em}</td>
+      <td><div class="ncell">
+        <div class="av" style="background:${cor}22;color:${cor}">${ini}</div>
+        <div><div style="font-weight:700">${p.nome}</div><div style="font-size:11px;color:var(--t3)">${p.tot} pontos acumulados</div></div>
+      </div></td>
+      <td><span class="ptsb">${p.tot}</span></td>
+      <td><span class="bpill bp-vd">${p.ex}</span></td>
+      <td><span class="bpill bp-az">${p.res}</span></td>
+      <td>${sf}</td>
+    </tr>`;
+  });
+  h+='</tbody></table>';
+  el.innerHTML=h;
+  atualizaHeader();
+}
+
+// ─────────────────────────────────────────────
+// JOGOS
+// ─────────────────────────────────────────────
+function flag(s){ const m=(s||'').match(/[\u{1F1E0}-\u{1F1FF}]{2}|[\u{1F3F4}]/u); return m?m[0]:'⚽'; }
+function nomeTime(s){ return (s||'').replace(/[\u{1F1E0}-\u{1F1FF}]{2}/gu,'').replace(/[\u{1F3F4}]/gu,'').trim(); }
+
+function renderJogos(){
+  const js=jogos(), mp=pals(), ps=parts();
+  const el=document.getElementById('jogos-body');
+  if(!js.length){ el.innerHTML='<div class="card"><div class="empty"><div class="eic">📅</div>Nenhum jogo cadastrado.</div></div>'; return; }
+  const grupos={};
+  js.forEach(j=>{ const g=j.grupo||'Outros'; if(!grupos[g]) grupos[g]=[]; grupos[g].push(j); });
+  let h='';
+  Object.entries(grupos).forEach(([g,gj])=>{
+    h+=`<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--t3);margin:14px 0 5px 3px">${g}</div>`;
+    gj.forEach(j=>{
+      const tagStr=j.enc?'<span class="stag stag-enc">✓ Encerrado</span>':'<span class="stag stag-ab">⏳ Aguardando</span>';
+      const plStr=j.enc&&j.pc!==null
+        ?`<div class="pnum">${j.pc} × ${j.pf}</div><div class="plbl">resultado final</div>`
+        :`<div class="pnum" style="color:var(--t3)">— × —</div><div class="plbl">a definir</div>`;
+      let chips='';
+      if(ps.length){
+        const cl=ps.map(p=>{
+          const pal=(mp[p.nome]||{})['j'+j.id]; if(!pal) return '';
+          let cls='pe',pts='';
+          if(j.enc&&j.pc!==null){
+            const v=calcPts(pal.c,pal.f,j.pc,j.pf);
+            if(v===3){cls='ex';pts='+3 pts';}
+            else if(v===1){cls='re';pts='+1 pt';}
+            else{cls='er';pts='0 pts';}
+          }
+          return`<div class="chip2 ${cls}">
+            <span class="cn">${p.nome.split(' ')[0]}</span>
+            <span class="cp">${pal.c}×${pal.f}</span>
+            ${pts?`<span class="cpts ${cls}">${pts}</span>`:''}
+          </div>`;
+        }).filter(Boolean).join('');
+        if(cl) chips=`<div style="padding-top:10px;border-top:1px solid #f0f0f0"><div style="font-size:10px;color:var(--t3);font-weight:700;margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em">Palpites</div><div class="chips">${cl}</div></div>`;
+      }
+      h+=`<div class="jcard">
+        <div class="jhead"><span style="font-weight:700">${j.grupo||''}</span>
+          <div style="display:flex;align-items:center;gap:8px">${tagStr}<span>${j.data||''}</span></div></div>
+        <div class="jbody">
+          <div class="trow">
+            <div class="tinfo"><span class="tflag">${flag(j.casa)}</span><span class="tnome">${nomeTime(j.casa)}</span></div>
+            <div class="pbox">${plStr}</div>
+            <div class="tinfo"><span class="tflag">${flag(j.fora)}</span><span class="tnome">${nomeTime(j.fora)}</span></div>
+          </div>${chips}
+        </div></div>`;
+    });
+  });
+  el.innerHTML=h;
+}
+
+// ─────────────────────────────────────────────
+// PALPITAR
+// ─────────────────────────────────────────────
+function renderPalSec(){
+  const ps=parts();
+  const sel=document.getElementById('sel-p');
+  sel.innerHTML='<option value="">Selecione...</option>';
+  ps.forEach(p=>sel.innerHTML+=`<option value="${p.nome}">${p.nome}</option>`);
+  populaCampSelect();
+  if(palAtivo) abrirFormPal(palAtivo);
+}
+
+function populaCampSelect(){
+  const sc=document.getElementById('ps-camp');
+  sc.innerHTML='<option value="">Escolha uma seleção...</option>';
+  SELECOES.forEach(s=>sc.innerHTML+=`<option value="${s}">${s}</option>`);
+}
+
+function onSelP(){
+  const nome=document.getElementById('sel-p').value;
+  if(!nome) return;
+  const p=parts().find(x=>x.nome===nome);
+  if(p&&p.senha){
+    senhaOkCb=()=>abrirFormPal(nome);
+    document.getElementById('ms-inp').value='';
+    document.getElementById('msg-ms').className='msg';
+    abreModal('modal-senha');
+  } else {
+    abrirFormPal(nome);
+  }
+}
+
+function abrirFormPal(nome){
+  palAtivo=nome;
+  document.getElementById('pal-sel').style.display='none';
+  document.getElementById('pal-form').style.display='block';
+  document.getElementById('pf-nome').textContent='✏️ '+nome;
+  const s=scoreOf(nome);
+  document.getElementById('pf-pts').textContent=`${s.tot} pts · ${s.ex} placares exatos · ${s.res} resultados certos`;
+  const mp=pals()[nome]||{};
+  const sc=document.getElementById('ps-camp');
+  if(mp.campeao) sc.value=mp.campeao;
+  document.getElementById('ps-art').value=mp.artilheiro||'';
+  const abertos=jogos().filter(j=>!j.enc);
+  const lista=document.getElementById('pf-jogos');
+  if(!abertos.length){
+    lista.innerHTML='<div class="empty" style="padding:12px"><div class="eic">✅</div>Todos os jogos já foram encerrados.</div>';
+    return;
+  }
+  lista.innerHTML=abertos.map(j=>{
+    const p=mp['j'+j.id]||{c:'',f:''};
+    return`<div class="pjrow">
+      <div class="pjtimes">${j.casa} × ${j.fora}<small>${j.data||''} · ${j.grupo||''}</small></div>
+      <div class="plinp">
+        <input type="number" min="0" max="20" id="pi_${j.id}_c" value="${p.c}" placeholder="0">
+        <span class="plsep">×</span>
+        <input type="number" min="0" max="20" id="pi_${j.id}_f" value="${p.f}" placeholder="0">
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function sairPal(){
+  palAtivo=null;
+  document.getElementById('pal-sel').style.display='block';
+  document.getElementById('pal-form').style.display='none';
+  document.getElementById('sel-p').value='';
+}
+
+function salvarPal(){
+  if(!palAtivo) return;
+  const mp=pals();
+  if(!mp[palAtivo]) mp[palAtivo]={};
+  let n=0;
+  jogos().filter(j=>!j.enc).forEach(j=>{
+    const c=document.getElementById('pi_'+j.id+'_c');
+    const f=document.getElementById('pi_'+j.id+'_f');
+    if(c&&f&&c.value!==''&&f.value!==''){
+      mp[palAtivo]['j'+j.id]={c:+c.value,f:+f.value}; n++;
+    }
+  });
+  const sc=document.getElementById('ps-camp').value;
+  const sa=document.getElementById('ps-art').value.trim();
+  if(sc) mp[palAtivo].campeao=sc;
+  if(sa) mp[palAtivo].artilheiro=sa;
+  savePals(mp);
+  const msg=document.getElementById('msg-pal');
+  msg.textContent=`✅ ${n} palpite(s) salvos com sucesso!`; msg.className='msg ok';
+  setTimeout(()=>{msg.className='msg';},3000);
+  const s=scoreOf(palAtivo);
+  document.getElementById('pf-pts').textContent=`${s.tot} pts · ${s.ex} placares exatos · ${s.res} resultados certos`;
+}
+
+// ─────────────────────────────────────────────
+// MODAL ENTRADA NO BOLÃO
+// ─────────────────────────────────────────────
+function abrirEntrada(){
+  const c=cfg();
+  document.getElementById('ent-valor-txt').textContent=`R$ ${c.valor},00`;
+  document.getElementById('ent-vspan').textContent=c.valor;
+  document.getElementById('ent-nome').value='';
+  document.getElementById('ent-senha').value='';
+  document.getElementById('ent-conf').checked=false;
+  document.getElementById('msg-entrada').className='msg';
+  abreModal('modal-entrada');
+}
+
+function cadastrar(){
+  const nome=document.getElementById('ent-nome').value.trim();
+  const senha=document.getElementById('ent-senha').value;
+  const conf=document.getElementById('ent-conf').checked;
+  const msg=document.getElementById('msg-entrada');
+  if(!nome){msg.textContent='Informe seu nome!';msg.className='msg er';return;}
+  if(senha.length<4){msg.textContent='Senha com mínimo 4 caracteres!';msg.className='msg er';return;}
+  if(!conf){msg.textContent='Confirme o pagamento da entrada!';msg.className='msg er';return;}
+  const ps=parts();
+  if(ps.find(p=>p.nome.toLowerCase()===nome.toLowerCase())){
+    msg.textContent='Esse nome já está no bolão. Selecione-o acima.';msg.className='msg er';return;
+  }
+  const cor=CORES[ps.length%CORES.length];
+  ps.push({nome,senha,cor,dt:new Date().toLocaleDateString('pt-BR')});
+  saveParts(ps);
+  msg.textContent=`🎉 ${nome} entrou no bolão!`;msg.className='msg ok';
+  setTimeout(()=>{ fModal('modal-entrada'); renderPalSec(); abrirFormPal(nome); },1000);
+}
+
+// ─────────────────────────────────────────────
+// MODAL SENHA
+// ─────────────────────────────────────────────
+function confSenha(){
+  const sel=document.getElementById('sel-p');
+  const nome=sel.value;
+  const p=parts().find(x=>x.nome===nome);
+  const v=document.getElementById('ms-inp').value;
+  const msg=document.getElementById('msg-ms');
+  if(p&&p.senha&&v!==p.senha){msg.textContent='Senha incorreta!';msg.className='msg er';return;}
+  fModal('modal-senha');
+  if(senhaOkCb){senhaOkCb();senhaOkCb=null;}
+}
+
+// ─────────────────────────────────────────────
+// PREMIAÇÃO
+// ─────────────────────────────────────────────
+function renderPrem(){
+  const r=ranking(), c=cfg();
+  const total=r.length*c.valor;
+  const dist=c.dist.split('-').map(Number);
+  const el=document.getElementById('prem-body');
+  if(!r.length){el.innerHTML='<div class="card"><div class="empty"><div class="eic">💰</div>Nenhum participante ainda.</div></div>';return;}
+  const v=[Math.floor(total*dist[0]/100),Math.floor(total*dist[1]/100),Math.floor(total*dist[2]/100)];
+  const pd=[{em:'🥇',cls:'p1'},{em:'🥈',cls:'p2'},{em:'🥉',cls:'p3'}];
+  let pod='<div class="podio">';
+  pd.forEach(({em,cls},i)=>{
+    const p=r[i]; if(!p) return;
+    pod+=`<div class="podio-item ${cls}">
+      <div class="po-em">${em}</div>
+      <div class="po-nm">${p.nome}</div>
+      <div class="po-pt">${p.tot} pts · ${p.ex} exatos</div>
+      <div class="po-vl">R$ ${v[i]}</div>
+      <div style="font-size:11px;color:var(--t3);margin-top:3px">${dist[i]}% do prêmio</div>
+    </div>`;
+  });
+  pod+='</div>';
+  let tab=`<div class="card"><div class="card-title">📊 Classificação completa</div>
+    <table class="rtable"><thead><tr><th>#</th><th>Participante</th><th>Pts</th><th>Exatos</th><th>Entrada</th><th>Prêmio</th></tr></thead><tbody>`;
+  r.forEach((p,i)=>{
+    const pv=i<3?`<b style="color:var(--vd)">R$${v[i]}</b>`:'—';
+    tab+=`<tr><td>${i+1}</td><td>${p.nome}</td><td><b>${p.tot}</b></td><td>${p.ex}</td><td>R$${c.valor}</td><td>${pv}</td></tr>`;
+  });
+  tab+='</tbody></table></div>';
+  el.innerHTML=`
+    <div class="premio-hero">
+      <div style="font-size:14px;opacity:.8">💰 Prêmio total acumulado</div>
+      <div class="premio-val">R$ ${total}</div>
+      <div style="font-size:13px;opacity:.8">${r.length} participantes × R$${c.valor} · Distribuição ${c.dist.replace(/-/g,' / ')}%</div>
+    </div>
+    ${pod}${tab}`;
+}
+
+// ─────────────────────────────────────────────
+// PROVOCAÇÕES
+// ─────────────────────────────────────────────
+const PROVS=[
+  "🏆 RANKING ATUALIZADO — {1o} lidera com {pts1} pts, {2o} logo atrás, e {ult} fazendo figuração com {ptsult} pts 😴",
+  "📊 Situação do bolão: {1o} na frente, {2o} na cola e {ult} ainda acreditando que a sorte vem no segundo tempo 😅",
+  "🔥 {seq} acertos seguidos de {1o}! Ou é craque ou tá com espião na CBF 🔮",
+  "⚽ Lembrete: JOGO DO BRASIL HOJE! Prazo de palpite 1h antes. Não vem chorar depois, {ult}!",
+  "🎯 Enquanto {1o} acerta placar exato, {ult} acha que 0x0 é um resultado plausível pra todos os jogos 🤦",
+  "📢 FALTAM {diff} ponto(s) para {2o} alcançar {1o}. Isso vai esquentar! 🔥",
+  "🥇 {1o} no topo com {pts1} pts. {ult} no fundo com {ptsult}. A distância é grande, o sonho é pequeno 😬",
+  "💡 Dica gratuita para {ult}: palpitar é diferente de torcer. Tente uma vez. Obrigado 💙",
+  "🧠 {2o} e {3o} precisam secar {1o} E acertar todos os próximos jogos. Difícil, mas o bolão agradece 😂",
+  "🚨 ALERTA: {ult} ainda não pagou os pontos que prometeu entregar. Cobrança feita, ata lavrada ✍️",
+];
+
+function renderProv(){
+  const r=ranking();
+  const el=document.getElementById('prov-body');
+  if(r.length<2){el.innerHTML='<div class="empty"><div class="eic">🔥</div>Precisa de pelo menos 2 participantes!</div>';return;}
+  const v={
+    '{1o}':r[0].nome,'{pts1}':r[0].tot,
+    '{2o}':(r[1]||{}).nome||'—',
+    '{3o}':(r[2]||{}).nome||'—',
+    '{ult}':r[r.length-1].nome,'{ptsult}':r[r.length-1].tot,
+    '{diff}':r[0].tot-((r[1]||{}).tot||0),
+    '{seq}':seq(r[0].nome),
+  };
+  const pool=[...PROVS].sort(()=>Math.random()-.5).slice(0,3);
+  el.innerHTML=pool.map(t=>{
+    let txt=t; Object.entries(v).forEach(([k,w])=>{ txt=txt.split(k).join(w); });
+    return`<div class="prcard">
+      <div class="prtxt">${txt}</div>
+      <div class="praut">Bolão Tidimar · Copa 2026</div>
+      <div style="margin-top:8px">
+        <button class="btn btn-gh btn-sm" onclick="cp('${txt.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}',this)">📋 Copiar para WhatsApp</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function cp(txt,btn){
+  navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{
+    const o=btn.innerHTML; btn.innerHTML='✅ Copiado!';
+    setTimeout(()=>{btn.innerHTML=o;},1500);
+  });
+}
+
+// ─────────────────────────────────────────────
+// ADMIN
+// ─────────────────────────────────────────────
+function renderAdm(){
+  if(!admOk){
+    document.getElementById('adm-login').style.display='block';
+    document.getElementById('adm-painel').style.display='none';
+  } else {
+    document.getElementById('adm-login').style.display='none';
+    document.getElementById('adm-painel').style.display='block';
+    carregaCfg(); renderAdmRes(); renderAdmParts();
+  }
+}
+
+function loginAdm(){
+  const v=document.getElementById('adm-inp').value;
+  const msg=document.getElementById('msg-adm-login');
+  if(v===cfg().senhaAdmin){ admOk=true; renderAdm(); }
+  else{ msg.textContent='Senha incorreta!'; msg.className='msg er'; }
+}
+
+function sairAdm(){ admOk=false; renderAdm(); }
+
+function carregaCfg(){
+  const c=cfg();
+  document.getElementById('cfg-nome').value=c.nome;
+  document.getElementById('cfg-val').value=c.valor;
+  document.getElementById('cfg-dist').value=c.dist;
+  document.getElementById('cfg-senha').value='';
+}
+
+function salvarCfg(){
+  const c=cfg();
+  c.nome=document.getElementById('cfg-nome').value||c.nome;
+  c.valor=parseInt(document.getElementById('cfg-val').value)||c.valor;
+  c.dist=document.getElementById('cfg-dist').value||c.dist;
+  const ns=document.getElementById('cfg-senha').value;
+  if(ns) c.senhaAdmin=ns;
+  saveCfg(c);
+  const msg=document.getElementById('msg-cfg');
+  msg.textContent='✅ Configurações salvas!'; msg.className='msg ok';
+  setTimeout(()=>{msg.className='msg';},2000);
+  atualizaHeader();
+}
+
+function renderAdmRes(){
+  const js=jogos(), c=cfg();
+  let h=`<div style="margin-bottom:12px">
+    <div class="asec-t" style="margin-bottom:8px">🏆 Bônus finais</div>
+    <div class="g2">
+      <div class="row" style="margin:0"><label>Campeão real da Copa</label>
+        <select id="res-camp">
+          <option value="">Não definido ainda</option>
+          ${SELECOES.map(s=>`<option value="${s}"${c.campeaoReal===s?' selected':''}>${s}</option>`).join('')}
+        </select></div>
+      <div class="row" style="margin:0"><label>Artilheiro real</label>
+        <input type="text" id="res-art" placeholder="Nome do jogador" value="${c.artilheiroReal||''}">
+      </div>
+    </div></div>`;
+  h+=js.map(j=>`
+    <div class="resrow">
+      <div class="resnomes"><b>${j.casa}</b> × <b>${j.fora}</b><br>
+        <span style="font-size:11px;color:var(--t3)">${j.data||''} · ${j.grupo||''}</span></div>
+      <div class="resinp">
+        <input type="number" min="0" max="30" id="rpc_${j.id}" value="${j.pc!==null?j.pc:''}" placeholder="—">
+        <span style="color:var(--t3)">×</span>
+        <input type="number" min="0" max="30" id="rpf_${j.id}" value="${j.pf!==null?j.pf:''}" placeholder="—">
+      </div>
+      <label style="display:flex;align-items:center;gap:5px;font-size:12px;text-transform:none;letter-spacing:0;font-weight:500;cursor:pointer">
+        <input type="checkbox" id="enc_${j.id}" style="width:auto;margin:0" ${j.enc?'checked':''}> Encerrado
+      </label>
+    </div>`).join('');
+  document.getElementById('adm-res').innerHTML=h;
+}
+
+function salvarRes(){
+  const js=jogos(), c=cfg();
+  js.forEach(j=>{
+    const ec=document.getElementById('rpc_'+j.id);
+    const ef=document.getElementById('rpf_'+j.id);
+    const en=document.getElementById('enc_'+j.id);
+    if(ec&&ef){ j.pc=ec.value!==''?+ec.value:null; j.pf=ef.value!==''?+ef.value:null; }
+    if(en) j.enc=en.checked;
+  });
+  saveJogos(js);
+  const rc=document.getElementById('res-camp');
+  const ra=document.getElementById('res-art');
+  if(rc) c.campeaoReal=rc.value;
+  if(ra) c.artilheiroReal=ra.value.trim();
+  saveCfg(c);
+  const msg=document.getElementById('msg-res');
+  msg.textContent='✅ Resultados salvos! Pontuação atualizada.'; msg.className='msg ok';
+  setTimeout(()=>{msg.className='msg';},3000);
+  atualizaHeader();
+}
+
+function addJogo(){
+  const casa=document.getElementById('nj-casa').value.trim();
+  const fora=document.getElementById('nj-fora').value.trim();
+  const grupo=document.getElementById('nj-grupo').value.trim();
+  const data=document.getElementById('nj-data').value.trim();
+  const msg=document.getElementById('msg-nj');
+  if(!casa||!fora){msg.textContent='Informe os dois times!';msg.className='msg er';return;}
+  const js=jogos();
+  const nid=Math.max(0,...js.map(j=>j.id))+1;
+  js.push({id:nid,grupo,data,casa,fora,enc:false,pc:null,pf:null});
+  saveJogos(js);
+  ['nj-casa','nj-fora','nj-grupo','nj-data'].forEach(id=>document.getElementById(id).value='');
+  msg.textContent='✅ Jogo adicionado!'; msg.className='msg ok';
+  setTimeout(()=>{msg.className='msg';},2000);
+  renderAdmRes();
+}
+
+function renderAdmParts(){
+  const ps=parts();
+  const el=document.getElementById('adm-parts');
+  if(!ps.length){el.innerHTML='<div class="empty" style="padding:10px">Nenhum participante ainda.</div>';return;}
+  el.innerHTML=ps.map((p,i)=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f2f2f2">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="av" style="width:28px;height:28px;font-size:10px;background:${p.cor}22;color:${p.cor}">${p.nome.slice(0,2).toUpperCase()}</div>
+        <div><div style="font-size:13px;font-weight:700">${p.nome}</div>
+          <div style="font-size:11px;color:var(--t3)">Entrou em ${p.dt||'—'} · ${scoreOf(p.nome).tot} pts</div></div>
+      </div>
+      <button class="btn btn-vm btn-sm" onclick="remPart(${i})">🗑</button>
+    </div>`).join('');
+}
+
+function remPart(i){
+  if(!confirm('Remover participante e todos os seus palpites?')) return;
+  const ps=parts(); const nome=ps[i].nome; ps.splice(i,1); saveParts(ps);
+  const mp=pals(); delete mp[nome]; savePals(mp);
+  renderAdmParts(); atualizaHeader();
+}
+
+function resetAll(){
+  if(!confirm('APAGAR TUDO? Participantes, palpites e resultados. Irreversível!')) return;
+  if(!confirm('Última confirmação — apagar todos os dados?')) return;
+  localStorage.removeItem(KEY); location.reload();
+}
+
+// ─────────────────────────────────────────────
+// UTILS
+// ─────────────────────────────────────────────
+function olho(id){ const i=document.getElementById(id); i.type=i.type==='password'?'text':'password'; }
+function abreModal(id){ document.getElementById(id).classList.add('open'); }
+function fModal(id){ document.getElementById(id).classList.remove('open'); }
+
+document.querySelectorAll('.ov').forEach(ov=>{
+  ov.addEventListener('click',e=>{ if(e.target===ov) ov.classList.remove('open'); });
+});
+
+// ─────────────────────────────────────────────
+// START
+// ─────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>
